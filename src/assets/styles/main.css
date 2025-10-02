@@ -1,0 +1,243 @@
+/* 聲音色彩選擇器 - 主要樣式 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #2a2a2a;
+    color: #ffffff;
+    overflow: hidden;
+    height: 100vh;
+    transition: background-color 0.3s ease;
+}
+
+#app {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* 改為頂部對齊 */
+    padding-top: 80px; /* 上移主控介面，為色票留出空間 */
+    position: relative;
+}
+
+/* 主要色彩選擇器容器 */
+.color-picker-container {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 色相環樣式 - SVG 圓形環狀設計 */
+.hue-ring {
+    position: absolute;
+    width: 520px; /* 增加尺寸為標籤留出空間 */
+    height: 520px;
+    cursor: pointer;
+    z-index: 1;
+    /* SVG 容器，不需要 border-radius 和 overflow */
+}
+
+/* HSV 控制方框 - 進一步縮小避免與色相環重疊 */
+.hsv-square {
+    position: absolute;
+    width: 220px; /* 進一步縮小確保與色相環內徑有安全間距 */
+    height: 220px; /* 色相環內徑400px，HSV方框220px，間距90px */
+    border-radius: 8px;
+    cursor: crosshair;
+    z-index: 2;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* HSV 選擇器圓點 */
+.hsv-selector {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+    z-index: 3;
+}
+
+/* 選定顏色顯示區域 - 下移3公分，Apple液態玻璃效果 */
+.color-display {
+    position: absolute;
+    bottom: -150px; /* 從-120px下移到-150px (約3公分) */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.3); /* 白色30%透明度 */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* 白色邊框 */
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(20px); /* 增強模糊效果 */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* 柔和陰影 */
+    z-index: 1000;
+}
+
+.selected-color {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* 顏色模式標籤 */
+.color-mode-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.tab {
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.tab:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.tab.active {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* 顏色數值輸入 */
+.color-values input {
+    width: 80px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* 移除數字輸入框的上下箭頭 */
+.color-values input[type="number"] {
+    -moz-appearance: textfield; /* Firefox */
+}
+
+.color-values input[type="number"]::-webkit-outer-spin-button,
+.color-values input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none; /* Chrome, Safari, Edge */
+    margin: 0;
+}
+
+.color-values input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.rgb-values, .hsv-values {
+    display: flex;
+    gap: 5px;
+}
+
+/* 音頻狀態指示器樣式已移除 */
+
+/* SVG 圓弧形樣式 */
+.key-arc {
+    transition: all 0.3s ease;
+    will-change: filter, stroke;
+}
+
+.key-arc:hover {
+    transition: all 0.2s ease;
+}
+
+/* SVG 調性標籤樣式 */
+.key-label {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    will-change: font-size, fill, filter;
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    .color-picker-container {
+        width: 400px;
+        height: 400px;
+    }
+    
+    .hue-ring {
+        width: 400px;
+        height: 400px;
+    }
+    
+    .hsv-square {
+        width: 180px; /* 響應式版本相應縮小，保持安全間距 */
+        height: 180px;
+    }
+    
+    .color-display {
+        bottom: -130px; /* 響應式版本也下移3公分 */
+        padding: 15px;
+    }
+    
+    .selected-color {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .color-values input {
+        width: 60px;
+        padding: 6px;
+        font-size: 11px;
+    }
+}
+
+/* 動畫效果 */
+.hsv-selector {
+    transition: transform 0.1s ease;
+}
+
+.color-display {
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* 拖曳狀態樣式 */
+.dragging {
+    cursor: grabbing !important;
+}
+
+.dragging .hsv-selector {
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}

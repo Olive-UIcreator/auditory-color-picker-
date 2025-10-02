@@ -1,0 +1,48 @@
+# 依賴項
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 運行時數據
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# 目錄
+.npm
+.eslintcache
+
+# 可選的 npm 緩存目錄
+.npm
+
+# 可選的 eslint 緩存
+.eslintcache
+
+# 微軟的 VSCode 設置
+.vscode/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# 臨時文件
+*.tmp
+*.temp
+
+# 日誌文件
+*.log
+
+# 編輯器文件
+*.swp
+*.swo
+*~
+
+# 系統文件
+.DS_Store
+Thumbs.db

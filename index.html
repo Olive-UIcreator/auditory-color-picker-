@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditory Color Picker</title>
+    <link rel="stylesheet" href="src/assets/styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 主要 HSV 色彩選擇器容器 -->
+        <div class="color-picker-container">
+            <!-- 色相環 -->
+            <div class="hue-ring" id="hueRing">
+                <!-- 12個調性區塊將由 JavaScript 動態生成 -->
+            </div>
+            
+            <!-- HSV 控制方框 -->
+            <div class="hsv-square" id="hsvSquare">
+                <div class="hsv-selector" id="hsvSelector"></div>
+            </div>
+            
+            <!-- 選定顏色顯示區域 -->
+            <div class="color-display">
+                <div class="selected-color" id="selectedColor"></div>
+                <div class="color-info">
+                    <div class="color-mode-tabs">
+                        <button class="tab active" data-mode="hex">Hex</button>
+                        <button class="tab" data-mode="rgb">RGB</button>
+                        <button class="tab" data-mode="hsv">HSV</button>
+                    </div>
+                    <div class="color-values">
+                        <input type="text" id="hexValue" placeholder="#000000">
+                        <div class="rgb-values" id="rgbValues" style="display: none;">
+                            <input type="number" id="rValue" min="0" max="255" placeholder="R">
+                            <input type="number" id="gValue" min="0" max="255" placeholder="G">
+                            <input type="number" id="bValue" min="0" max="255" placeholder="B">
+                        </div>
+                        <div class="hsv-values" id="hsvValues" style="display: none;">
+                            <input type="number" id="hValue" min="0" max="360" placeholder="H">
+                            <input type="number" id="sValue" min="0" max="100" placeholder="S">
+                            <input type="number" id="vValue" min="0" max="100" placeholder="V">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- 載入 JavaScript 模組 -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
